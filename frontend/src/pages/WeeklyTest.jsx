@@ -162,7 +162,8 @@ function TestCard({ qEntry, index, isCurrent, isCompleted, onAnswer }) {
   const cls = answered
     ? correct  ? 'test-card answered-correct' : 'test-card answered-wrong'
     : isCurrent ? 'test-card current'          : 'test-card opacity-60';
-
+    
+    console.log("hello")
   return (
     <div className={cls}>
       <div className="flex items-start justify-between gap-3 mb-4">
@@ -241,6 +242,7 @@ function TestCard({ qEntry, index, isCurrent, isCompleted, onAnswer }) {
           </button>
         </div>
       )}
+      
 
       {/* Solution after answering */}
       {answered && (
