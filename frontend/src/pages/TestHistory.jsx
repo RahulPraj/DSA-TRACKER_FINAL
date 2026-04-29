@@ -152,12 +152,12 @@ export default function TestHistory() {
   );
 
   return (
-    <div className="p-8 space-y-8 animate-fade-up">
+    <div className="p-4 sm:p-8 space-y-5 sm:space-y-8 animate-fade-up">
 
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display font-bold text-3xl text-ink-base">Test Records</h1>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-base">Test Records</h1>
           <p className="text-ink-muted text-sm mt-0.5 font-mono">
             All your weekly test history
           </p>
@@ -178,7 +178,7 @@ export default function TestHistory() {
       {totalTests > 0 && (
         <>
           {/* Summary cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {/* Badge card */}
             <div className={`card p-5 col-span-2 md:col-span-1 flex items-center gap-3 border ${bm.border}`}>
               <div className={`w-12 h-12 rounded-xl ${bm.bg} border ${bm.border} flex items-center justify-center text-2xl shrink-0`}>

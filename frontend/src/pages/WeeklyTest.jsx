@@ -124,16 +124,9 @@ function LockedScreen({ nextSunday, completedThisWeek, testNumber }) {
           </div>
         )}
 
-       
-        {/* Actions */}
-        <div className="flex gap-3 mt-6 flex-wrap">
-         <Link to="/test-history" className="btn-secondary inline-flex">
+        <Link to="/test-history" className="btn-secondary inline-flex">
           📋 View all test records →
-          </Link>
-          <Link to="/dashboard" className="btn-primary flex-1 justify-center">
-            Back to dashboard →
-          </Link>
-        </div>
+        </Link>
       </div>
     </div>
   );
@@ -162,8 +155,7 @@ function TestCard({ qEntry, index, isCurrent, isCompleted, onAnswer }) {
   const cls = answered
     ? correct  ? 'test-card answered-correct' : 'test-card answered-wrong'
     : isCurrent ? 'test-card current'          : 'test-card opacity-60';
-    
-    console.log("hello")
+
   return (
     <div className={cls}>
       <div className="flex items-start justify-between gap-3 mb-4">
@@ -242,7 +234,6 @@ function TestCard({ qEntry, index, isCurrent, isCompleted, onAnswer }) {
           </button>
         </div>
       )}
-      
 
       {/* Solution after answering */}
       {answered && (
@@ -279,89 +270,99 @@ function ResultsPanel({ test, totalTime, onViewHistory }) {
   const badge = test.badge || 'Newcomer';
   const bm    = BADGE_META[badge] || BADGE_META.Newcomer;
 
-  // return (
-  //   <div className="card overflow-hidden animate-fade-up">
-  //     {/* Motivation header */}
-  //     <div className="px-6 py-6 border-b border-bg-border" style={{ background:'rgba(139,92,246,0.04)' }}>
-  //       <div className="flex items-center justify-between flex-wrap gap-5">
-  //         <div>
-  //           <div className="text-[11px] font-mono text-ink-muted uppercase tracking-wider mb-1">
-  //             Test #{test.testNumber} complete
-  //           </div>
-  //           <div className={`font-display font-bold text-3xl ${mot.color}`}>
-  //             {mot.emoji} {mot.label}!
-  //           </div>
-  //           <div className="text-ink-muted text-sm font-mono mt-1">
-  //             {new Date(test.completedAt || Date.now()).toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' })}
-  //           </div>
-  //         </div>
+  return (
+    <div className="card overflow-hidden animate-fade-up">
+      {/* Motivation header */}
+      <div className="px-6 py-6 border-b border-bg-border" style={{ background:'rgba(139,92,246,0.04)' }}>
+        <div className="flex items-center justify-between flex-wrap gap-5">
+          <div>
+            <div className="text-[11px] font-mono text-ink-muted uppercase tracking-wider mb-1">
+              Test #{test.testNumber} complete
+            </div>
+            <div className={`font-display font-bold text-3xl ${mot.color}`}>
+              {mot.emoji} {mot.label}!
+            </div>
+            <div className="text-ink-muted text-sm font-mono mt-1">
+              {new Date(test.completedAt || Date.now()).toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' })}
+            </div>
+          </div>
 
-  //         <div className="flex items-center gap-6 flex-wrap">
-  //           <div className="text-center">
-  //             <div className={`font-mono font-bold text-4xl ${mot.color}`}>{pct}%</div>
-  //             <div className="text-[11px] text-ink-muted font-mono mt-1">score</div>
-  //           </div>
-  //           <div className="text-center">
-  //             <div className="font-mono font-bold text-3xl text-success">{test.score}</div>
-  //             <div className="text-[11px] text-ink-muted font-mono mt-1">correct</div>
-  //           </div>
-  //           <div className="text-center">
-  //             <div className="font-mono font-bold text-3xl text-danger">{test.totalQ - test.score}</div>
-  //             <div className="text-[11px] text-ink-muted font-mono mt-1">missed</div>
-  //           </div>
-  //           {time > 0 && (
-  //             <div className="text-center">
-  //               <div className="font-mono font-bold text-3xl text-cyan-400">{fmtTime(time)}</div>
-  //               <div className="text-[11px] text-ink-muted font-mono mt-1">total time</div>
-  //             </div>
-  //           )}
-  //           {/* Badge earned */}
-  //           <div className="text-center">
-  //             <div className="text-3xl">{bm.emoji}</div>
-  //             <div className={`font-mono font-bold text-sm mt-1 ${bm.color}`}>{badge}</div>
-  //             <div className="text-[10px] text-ink-muted font-mono">badge</div>
-  //           </div>
-  //         </div>
-  //       </div>
+          <div className="flex items-center gap-6 flex-wrap">
+            <div className="text-center">
+              <div className={`font-mono font-bold text-4xl ${mot.color}`}>{pct}%</div>
+              <div className="text-[11px] text-ink-muted font-mono mt-1">score</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono font-bold text-3xl text-success">{test.score}</div>
+              <div className="text-[11px] text-ink-muted font-mono mt-1">correct</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono font-bold text-3xl text-danger">{test.totalQ - test.score}</div>
+              <div className="text-[11px] text-ink-muted font-mono mt-1">missed</div>
+            </div>
+            {time > 0 && (
+              <div className="text-center">
+                <div className="font-mono font-bold text-3xl text-cyan-400">{fmtTime(time)}</div>
+                <div className="text-[11px] text-ink-muted font-mono mt-1">total time</div>
+              </div>
+            )}
+            {/* Badge earned */}
+            <div className="text-center">
+              <div className="text-3xl">{bm.emoji}</div>
+              <div className={`font-mono font-bold text-sm mt-1 ${bm.color}`}>{badge}</div>
+              <div className="text-[10px] text-ink-muted font-mono">badge</div>
+            </div>
+          </div>
+        </div>
 
-  //       {/* Score bar */}
-  //       <div className="mt-5">
-  //         <div className="h-2.5 bg-black/20 rounded-full overflow-hidden">
-  //           <div className={`h-full rounded-full transition-all duration-1000 ${mot.bar}`}
-  //             style={{ width:`${pct}%` }} />
-  //         </div>
-  //       </div>
-  //     </div>
+        {/* Score bar */}
+        <div className="mt-5">
+          <div className="h-2.5 bg-black/20 rounded-full overflow-hidden">
+            <div className={`h-full rounded-full transition-all duration-1000 ${mot.bar}`}
+              style={{ width:`${pct}%` }} />
+          </div>
+        </div>
+      </div>
 
-  //     {/* Question breakdown */}
-  //     {/* <div className="p-6">
-  //       <div className="text-[11px] font-display font-bold text-ink-muted uppercase tracking-wider mb-3">
-  //         Question breakdown
-  //       </div>
-  //       <div className="space-y-2">
-  //         {test.questions.map((q, i) => (
-  //           <div key={i} className={`flex items-center justify-between px-4 py-2.5 rounded-xl border
-  //             ${q.correct ? 'bg-success/5 border-success/20' : 'bg-danger/5 border-danger/20'}`}>
-  //             <div className="flex items-center gap-2 min-w-0">
-  //               <span className={`font-mono text-xs font-bold shrink-0 ${q.correct ? 'text-success' : 'text-danger'}`}>
-  //                 {q.correct ? '✓' : '✗'}
-  //               </span>
-  //               <span className="font-display text-[13px] text-ink-base truncate">{q.name}</span>
-  //               <span className={`${DBADGE[q.difficulty]} shrink-0`}>{cap(q.difficulty)}</span>
-  //             </div>
-  //             <span className="font-mono text-xs text-ink-muted shrink-0 ml-2">
-  //               {q.timeTaken > 0 ? fmtTime(q.timeTaken) : '—'}
-  //             </span>
-  //           </div>
-  //         ))}
-  //       </div>
+      {/* Question breakdown */}
+      <div className="p-6">
+        <div className="text-[11px] font-display font-bold text-ink-muted uppercase tracking-wider mb-3">
+          Question breakdown
+        </div>
+        <div className="space-y-2">
+          {test.questions.map((q, i) => (
+            <div key={i} className={`flex items-center justify-between px-4 py-2.5 rounded-xl border
+              ${q.correct ? 'bg-success/5 border-success/20' : 'bg-danger/5 border-danger/20'}`}>
+              <div className="flex items-center gap-2 min-w-0">
+                <span className={`font-mono text-xs font-bold shrink-0 ${q.correct ? 'text-success' : 'text-danger'}`}>
+                  {q.correct ? '✓' : '✗'}
+                </span>
+                <span className="font-display text-[13px] text-ink-base truncate">{q.name}</span>
+                <span className={`${DBADGE[q.difficulty]} shrink-0`}>{cap(q.difficulty)}</span>
+              </div>
+              <span className="font-mono text-xs text-ink-muted shrink-0 ml-2">
+                {q.timeTaken > 0 ? fmtTime(q.timeTaken) : '—'}
+              </span>
+            </div>
+          ))}
+        </div>
 
-  //       <p className="text-xs text-ink-muted font-mono text-center mt-4">
-  //         🔒 Next test unlocks next Sunday
-  //       </p>
-  //     </div> */}
-  //   </div>
-  // );
+        {/* Actions */}
+        <div className="flex gap-3 mt-6 flex-wrap">
+          <button onClick={onViewHistory} className="btn-secondary flex-1">
+            📋 View all test records
+          </button>
+          <Link to="/dashboard" className="btn-primary flex-1 justify-center">
+            Back to dashboard →
+          </Link>
+        </div>
+
+        <p className="text-xs text-ink-muted font-mono text-center mt-4">
+          🔒 Next test unlocks next Sunday
+        </p>
+      </div>
+    </div>
+  );
 }
 
 /* ══════════════════════════════════════════════════════
@@ -453,12 +454,12 @@ export default function WeeklyTest() {
   const showLocked = (!status?.isSunday && !test) || (status?.completedThisWeek && !test);
 
   return (
-    <div className="p-8 space-y-6 animate-fade-up max-w-3xl mx-auto">
+    <div className="p-4 sm:p-8 space-y-4 sm:space-y-6 animate-fade-up max-w-3xl mx-auto">
 
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display font-bold text-3xl text-ink-base">Weekly Test</h1>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-base">Weekly Test</h1>
           <p className="text-ink-muted text-sm mt-0.5 font-mono">
             {status?.isSunday ? '📅 Today is Sunday — test available!' : 'Tests unlock every Sunday'}
           </p>

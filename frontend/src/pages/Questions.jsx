@@ -111,11 +111,11 @@ export default function Questions() {
   const hasSol = q => q.solution || q.solutionFile || q.notionLink;
 
   return (
-    <div className="p-8 space-y-6 animate-fade-up">
+    <div className="p-4 sm:p-8 space-y-4 sm:space-y-6 animate-fade-up">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display font-bold text-3xl text-ink-base">Questions</h1>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-base">Questions</h1>
           <p className="text-ink-muted text-sm mt-0.5 font-mono">{total} total problems</p>
         </div>
         <div className="flex gap-2">
@@ -126,7 +126,7 @@ export default function Questions() {
       </div>
 
       {/* Filters */}
-      <div className="card p-4 flex flex-wrap gap-3 items-center">
+      <div className="card p-3 sm:p-4 flex flex-wrap gap-2 sm:gap-3 items-center">
         <div className="relative flex-1 min-w-[180px]">
           <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" width="14" height="14" viewBox="0 0 14 14" fill="none">
             <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.4"/>
@@ -151,7 +151,7 @@ export default function Questions() {
       </div>
 
       {/* Table */}
-      <div className="card overflow-hidden">
+      <div className="card overflow-hidden w-full">
         <div className="overflow-x-auto">
           <table className="w-full" style={{ minWidth:900 }}>
             <colgroup>

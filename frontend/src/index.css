@@ -194,3 +194,20 @@
   animation: shimmer 1.6s infinite;
   border-radius: 8px;
 }
+
+/* ── Mobile safe area ── */
+.safe-area-pb { padding-bottom: env(safe-area-inset-bottom, 8px); }
+
+/* ── Mobile table wrapper - horizontal scroll ── */
+@media (max-width: 768px) {
+  .tbl-head th { padding: 8px 10px; font-size: 10px; }
+  .tbl-row  td { padding: 8px 10px; font-size: 12px; }
+  .code-block   { font-size: 11px; padding: 12px; }
+  .card         { border-radius: 16px; }
+  .overlay      { padding: 0; }
+}
+
+/* ── Mobile modal ── */
+@media (max-width: 640px) {
+  .modal-mobile { border-radius: 20px 20px 0 0; margin-top: auto; }
+}

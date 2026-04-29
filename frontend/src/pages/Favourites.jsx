@@ -61,11 +61,11 @@ export default function Favourites() {
   };
 
   return (
-    <div className="p-8 space-y-6 animate-fade-up">
+    <div className="p-4 sm:p-8 space-y-4 sm:space-y-6 animate-fade-up">
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display font-bold text-3xl text-ink-base">Favourites</h1>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-base">Favourites</h1>
           <p className="text-ink-muted text-sm mt-0.5 font-mono">{questions.length} starred questions · revision list</p>
         </div>
         <div className="flex gap-1.5">
@@ -111,7 +111,7 @@ export default function Favourites() {
           </div>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map(q => {
             const revisit = needsRevision(q);
             return (
